@@ -1,0 +1,11 @@
+work/
+transcript
+*.wlf
+*.vcd
+tb
+02_quickdraw_cnn_basys3/vivado/project/
+02_quickdraw_cnn_basys3/vivado/*.bit
+02_quickdraw_cnn_basys3/vivado/*.txt
+*.jou
+*.log
+.Xil/
