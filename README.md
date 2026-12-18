@@ -16,8 +16,8 @@ Board figures (01, 02) come from Vivado on a Basys3 (Artix-7 XC7A35T). The 03 LU
 ## How it works
 
 1. **Every neuron is a lookup table.** A 2-input logic gate (01, 02) or a 6-input LUT, which is exactly one FPGA LUT6 (03). Its truth table is what the network learns.
-2. **Training is "soft".** Each table entry is a probability, and a node outputs the expected value of its table. The network is differentiable and trains by gradient descent (PyTorch). In 03 the wiring is learned too: each LUT input picks the best of 16 nearby pixels or nodes.
-3. **From soft to hard.** During training, node outputs are randomly sampled as 0 or 1 so the network gets used to real bits. At the end, every table is rounded to 0/1 and every wire is frozen.
+2. **Training is "soft".** Each table entry is a probability, and a node outputs the expected value of its table. The network is differentiable and trains by gradient descent (PyTorch). In 03 the wiring is learned too: each LUT input picks one of 16 candidate pixels or nodes.
+3. **From soft to hard.** At the end, every table is rounded to 0/1 and every wire is frozen. In 03, node outputs are also sampled as random 0/1 during training, so the network is already used to real bits.
 4. **The circuit is the export.** Each node becomes one line of Verilog. Nodes that ended up as plain wires, inverters or constants are removed. The output head counts the 1s for each class and picks the largest.
 
 Logic-gate networks build on Petersen et al., *Deep Differentiable Logic Gate Networks* (NeurIPS 2022). 02 is a convolutional version, folded to process one image row per clock cycle. Training code is not included: this repo is the hardware only.
